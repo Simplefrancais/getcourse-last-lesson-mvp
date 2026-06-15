@@ -72,7 +72,7 @@ const NEWS_ITEMS = [
   icon: "A2",
   accent: "#5b5df7",
   time_label: "Сегодня",
-  url: "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/935610818"
+  url: "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/935612496"
 },
     {
     title: "DELF A1: аудирование",
