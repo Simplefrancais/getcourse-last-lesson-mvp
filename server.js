@@ -65,6 +65,15 @@ const LEVELS = [
 ];
 
 const NEWS_ITEMS = [
+  {
+  title: "DELF A2: аудирование",
+  subtitle: "Новый курс: 3 аудирования",
+  level: "A2",
+  icon: "A2",
+  accent: "#5b5df7",
+  time_label: "Сегодня",
+  url: "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/935610818"
+},
     {
     title: "DELF A1: аудирование",
     subtitle: "Новый курс: 10 аудирований",
