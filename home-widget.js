@@ -196,8 +196,7 @@
         '<div class="sf-big-percent">' + percent + '%</div>' +
         progressBar(percent) +
         '<div class="sf-meta">' + opened + (total ? ' из ' + total : '') + ' уроков</div></div>' +
-        '<div class="sf-actions"><a class="sf-primary" href="' + escapeHtml(activity.lesson_url) + '">Продолжить урок</a><a class="sf-play" href="' + escapeHtml(activity.lesson_url) + '">›</a></div>' +
-      '</div></article></section>';
+'<div class="sf-actions"><a class="sf-primary" href="' + escapeHtml((String(activity.course_title || activity.training_title || "").includes("A1+") ? "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/194833897" : (String(activity.course_title || activity.training_title || "").includes("A1.1") || String(activity.course_title || activity.training_title || "").includes("А1.1")) ? "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/935657854" : activity.lesson_url)) + '">Продолжить урок</a><a class="sf-play" href="' + escapeHtml((String(activity.course_title || activity.training_title || "").includes("A1+") ? "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/194833897" : (String(activity.course_title || activity.training_title || "").includes("A1.1") || String(activity.course_title || activity.training_title || "").includes("А1.1")) ? "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/935657854" : activity.lesson_url)) + '">›</a></div>' +      '</div></article></section>';
   }
 
   function renderRecent(courses) {
