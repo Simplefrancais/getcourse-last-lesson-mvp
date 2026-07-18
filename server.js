@@ -65,6 +65,16 @@ const LEVELS = [
 ];
 
 const NEWS_ITEMS = [
+    {
+    title: "Новый курс с нуля 2026",
+    subtitle: "А1.1 французский из 64 уроков",
+    type: "main",
+    level: "A1",
+    time_label: "Новое",
+    url: "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/935657854",
+    icon: "A1",
+    accent: "#2f638f"
+  },
   {
   title: "DELF A2: аудирование",
   subtitle: "Новый курс: 3 аудирования",
