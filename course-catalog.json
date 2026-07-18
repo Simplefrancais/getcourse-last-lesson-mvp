@@ -3,6 +3,26 @@
   "generated_from_table": true,
   "courses": [
     {
+  "course_id": "french-a1-1-64",
+  "title": "А1.1 французский из 64 уроков",
+  "url": "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/935657854",
+  "stream_id": "935657854",
+  "type": "main",
+  "section": "Основные курсы",
+  "level": "A1",
+  "total_lessons": 64,
+  "total_cycles": 0,
+  "status": "current",
+  "active": true,
+  "show_on_dashboard": true,
+  "recommended": true,
+  "cover_needed": true,
+  "cover": "",
+  "order": 1,
+  "accent": "#2f638f",
+  "icon": "A1"
+},
+    {
       "course_id": "french-a1-plus",
       "title": "A1+ Французский с нуля",
       "url": "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/194833897",
