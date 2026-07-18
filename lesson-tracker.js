@@ -2,6 +2,13 @@
   const API_BASE = window.GC_LAST_LESSON_API_BASE || "https://getcourse-last-lesson-mvp.onrender.com";
   const DEDUPE_MINUTES = 10;
   const FALLBACK_COURSES = [
+        {
+      course_id: "french-a1-1-64",
+      title: "А1.1 французский из 64 уроков",
+      level: "A1",
+      url: "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/935657854",
+      stream_id: "935657854"
+    },
     {
       course_id: "french-a1-plus",
       title: "A1+ Французский с нуля",
