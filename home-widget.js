@@ -141,6 +141,23 @@
     return '<div class="sf-progress" style="--value:' + Number(percent || 0) + '%"><span></span></div>';
   }
 
+  function courseOpenUrl(course) {
+    const title = String(
+      (course && (course.title || course.course_title || course.training_title)) ||
+      ""
+    );
+
+    if (title.includes("A1+") || title.includes("А1+")) {
+      return "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/194833897";
+    }
+
+    if (title.includes("A1.1") || title.includes("А1.1")) {
+      return "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/935657854";
+    }
+
+    return (course && (course.url || course.last_lesson_url || course.lesson_url)) || "";
+  }
+
   function visualIcon(item) {
     const raw = String((item && (item.title + " " + item.type + " " + item.section + " " + item.level)) || "").toLowerCase();
     if (raw.includes("ауд") || raw.includes("delf")) return "🎧";
@@ -186,6 +203,10 @@
     const percent = stat ? stat.lesson_progress_percent : 0;
     const opened = stat ? stat.opened_lessons : 0;
     const total = stat ? stat.total_lessons : 0;
+    const heroUrl = courseOpenUrl({
+      title: activity.course_title || activity.training_title,
+      lesson_url: activity.lesson_url
+    });
 
     return '<section class="sf-section">' +
       '<div class="sf-heading"><h2>Продолжить обучение</h2></div>' +
@@ -196,12 +217,14 @@
         '<div class="sf-big-percent">' + percent + '%</div>' +
         progressBar(percent) +
         '<div class="sf-meta">' + opened + (total ? ' из ' + total : '') + ' уроков</div></div>' +
-'<div class="sf-actions"><a class="sf-primary" href="' + escapeHtml((String(activity.course_title || activity.training_title || "").includes("A1+") ? "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/194833897" : (String(activity.course_title || activity.training_title || "").includes("A1.1") || String(activity.course_title || activity.training_title || "").includes("А1.1")) ? "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/935657854" : activity.lesson_url)) + '">Продолжить урок</a><a class="sf-play" href="' + escapeHtml((String(activity.course_title || activity.training_title || "").includes("A1+") ? "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/194833897" : (String(activity.course_title || activity.training_title || "").includes("A1.1") || String(activity.course_title || activity.training_title || "").includes("А1.1")) ? "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/935657854" : activity.lesson_url)) + '">›</a></div>' +      '</div></article></section>';
+        '<div class="sf-actions"><a class="sf-primary" href="' + escapeHtml(heroUrl) + '">Продолжить урок</a><a class="sf-play" href="' + escapeHtml(heroUrl) + '">›</a></div>' +
+      '</div></article></section>';
   }
 
   function renderRecent(courses) {
     const items = (courses || []).slice(0, 5).map((course) => {
-const url = String(course.title || "").includes("A1+") ? "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/194833897" : (String(course.title || "").includes("A1.1") || String(course.title || "").includes("А1.1")) ? "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/935657854" : (course.url || course.last_lesson_url || "");      return cardLinkStart("sf-recent-card", url) +
+      const url = courseOpenUrl(course);
+      return cardLinkStart("sf-recent-card", url) +
         '<div class="sf-icon" style="--accent:' + escapeHtml(course.accent) + '">' + escapeHtml(course.icon || course.level || "FR") + '</div>' +
         '<span class="sf-recent-menu">⋮</span><div><h3>' + escapeHtml(course.title) + '</h3><p>' + escapeHtml(course.level || "Курс") + '</p>' +
         '<div class="sf-mini-row">' + progressBar(course.lesson_progress_percent) + '<span class="sf-mini-percent">' + course.lesson_progress_percent + '%</span></div></div>' +
@@ -247,9 +270,7 @@ const url = String(course.title || "").includes("A1+") ? "https://simplefrancais
     const catalogUrl = window.SF_CATALOG_URL || "";
 
     return '<aside class="sf-side">' +
-      (news ? '<div class="sf-box"><h2 class="sf-box-title">🎉 Что нового?</h2>' +
-        news +
-      '</div>' : '') +
+      (news ? '<div class="sf-box"><h2 class="sf-box-title">🎉 Что нового?</h2>' + news + '</div>' : '') +
       '<div class="sf-box"><h2 class="sf-box-title">🏅 Мои достижения</h2>' +
         '<div class="sf-news"><div class="sf-icon">' + platform.percent + '%</div><div><b>Прогресс платформы</b><small>' + platform.opened_lessons + ' из ' + platform.total_lessons + ' уроков открыто</small></div><span class="sf-news-arrow">↗</span></div>' +
         '<div class="sf-news"><div class="sf-icon">100</div><div><b>Цель</b><small>Следующая отметка: 100 уроков</small></div><span class="sf-news-arrow">◎</span></div>' +
