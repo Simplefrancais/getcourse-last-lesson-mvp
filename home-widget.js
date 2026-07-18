@@ -202,8 +202,7 @@
 
   function renderRecent(courses) {
     const items = (courses || []).slice(0, 5).map((course) => {
-      const url = course.last_lesson_url || course.url || "";
-      return cardLinkStart("sf-recent-card", url) +
+const url = String(course.title || "").includes("A1+") ? "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/194833897" : (String(course.title || "").includes("A1.1") || String(course.title || "").includes("А1.1")) ? "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/935657854" : (course.url || course.last_lesson_url || "");      return cardLinkStart("sf-recent-card", url) +
         '<div class="sf-icon" style="--accent:' + escapeHtml(course.accent) + '">' + escapeHtml(course.icon || course.level || "FR") + '</div>' +
         '<span class="sf-recent-menu">⋮</span><div><h3>' + escapeHtml(course.title) + '</h3><p>' + escapeHtml(course.level || "Курс") + '</p>' +
         '<div class="sf-mini-row">' + progressBar(course.lesson_progress_percent) + '<span class="sf-mini-percent">' + course.lesson_progress_percent + '%</span></div></div>' +
