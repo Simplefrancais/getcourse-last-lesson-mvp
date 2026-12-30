@@ -3,6 +3,26 @@
   "generated_from_table": true,
   "courses": [
     {
+      "course_id": "grammaire-a1",
+      "title": "Грамматика A1",
+      "url": "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/936144968",
+      "stream_id": "936144968",
+      "type": "practice",
+      "section": "Практика и закрепление",
+      "level": "A1",
+      "total_lessons": 105,
+      "total_cycles": 0,
+      "status": "current",
+      "active": true,
+      "show_on_dashboard": true,
+      "recommended": true,
+      "cover_needed": true,
+      "cover": "",
+      "order": 1,
+      "accent": "#5b4eea",
+      "icon": "A1"
+    },
+    {
       "course_id": "french-a1-plus",
       "title": "A1+ Французский с нуля",
       "url": "https://simplefrancais.getcourse.ru/teach/control/stream/view/id/194833897",
